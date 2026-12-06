@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بوابة واي فاي فندق الصفوة — معاينة</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap">
+<style>
+body{margin:0;background:#1c0610;font-family:"Noto Kufi Arabic","SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;color:#f3e5be}
+header{max-width:1400px;margin:0 auto;padding:32px 24px 8px}
+h1{font-size:22px;margin:0 0 6px}
+header p{margin:0;color:rgba(243,229,190,.72);font-size:14px;line-height:1.8}
+header a{color:#d2ba7d}
+.grid{max-width:1400px;margin:0 auto;padding:24px 24px 48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center}
+figure{margin:0;text-align:center}
+iframe{width:375px;height:760px;border:0;border-radius:36px;background:#691d32;box-shadow:0 0 0 10px #000,0 30px 60px -30px rgba(0,0,0,.6);transition:box-shadow .3s}
+figure.flash iframe{box-shadow:0 0 0 10px #d2ba7d,0 30px 60px -30px rgba(0,0,0,.6)}
+figcaption{margin-top:18px;font-weight:700;font-size:15px}
+figcaption a{display:block;margin-top:4px;font-weight:400;font-size:13px;color:#d2ba7d}
+@media(max-width:420px){iframe{width:320px;height:680px}}
+</style>
+</head>
+<body>
+<header>
+<h1>بوابة واي فاي فندق الصفوة</h1>
+<p>نسخة معاينة. املأ نموذج صفحة التسجيل واضغط "اتصل بالإنترنت"، وجرّب تغيير اللغة والوضع الفاتح من أعلى كل شاشة.<br>
+على الجوال: <a href="screens/login.html?preview=1">افتح صفحة التسجيل مباشرة</a>.</p>
+</header>
+<div class="grid"><figure data-k="login"><iframe title="صفحة التسجيل" src="screens/login.html?preview=1" loading="lazy"></iframe><figcaption>صفحة التسجيل <a href="screens/login.html?preview=1" target="_blank" rel="noopener">فتح في صفحة مستقلة</a></figcaption></figure><figure data-k="alogin"><iframe title="بعد الاتصال" src="screens/alogin.html?preview=1" loading="lazy"></iframe><figcaption>بعد الاتصال <a href="screens/alogin.html?preview=1" target="_blank" rel="noopener">فتح في صفحة مستقلة</a></figcaption></figure><figure data-k="status"><iframe title="حالة الاتصال" src="screens/status.html?preview=1" loading="lazy"></iframe><figcaption>حالة الاتصال <a href="screens/status.html?preview=1" target="_blank" rel="noopener">فتح في صفحة مستقلة</a></figcaption></figure><figure data-k="logout"><iframe title="بعد قطع الاتصال" src="screens/logout.html?preview=1" loading="lazy"></iframe><figcaption>بعد قطع الاتصال <a href="screens/logout.html?preview=1" target="_blank" rel="noopener">فتح في صفحة مستقلة</a></figcaption></figure></div>
+<script>
+addEventListener('message',function(e){
+  if(e.origin!==location.origin||e.data!=='portal:go:success')return;
+  var f=document.querySelector('figure[data-k=alogin]');
+  f.classList.add('flash');
+  f.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
+  f.querySelector('iframe').src='screens/alogin.html?preview=1&t='+Date.now();
+  setTimeout(function(){
+    f.classList.remove('flash');
+    var l=document.querySelector('figure[data-k=login] iframe');
+    l.src='screens/login.html?preview=1&t='+Date.now();
+  },2500);
+});
+</script>
+</body>
+</html>

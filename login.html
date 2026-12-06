@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#691d32">
+  <title>Al Safwah Hotel Wi-Fi</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>
+    /* MikroTik variables — do not edit */
+    window.HS = { 
+      linkLoginOnly: '$(link-login-only)',
+      linkOrigEsc: '$(link-orig-esc)',
+      macEsc: '$(mac-esc)',
+      chapId: '$(chap-id)',
+      chapChallenge: '$(chap-challenge)',
+      error: '$(error)'
+     };
+  </script>
+  <script src="md5.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/portal.js"></script>
+</head>
+<body data-page="login" data-theme="dark">
+  <div class="ambient-glow-top" aria-hidden="true"></div>
+  <main class="portal-container">
+    <header class="portal-top-bar">
+      <button type="button" class="theme-toggle-switch" id="themeToggleBtn" aria-label="Light / dark" role="switch" aria-checked="false">
+        <span class="switch-track">
+          <span class="switch-thumb">
+            <svg class="switch-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="switch-icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </span>
+      </button>
+      <label class="lang-switcher">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <select id="langSelect" data-i18n-aria="langLabel"></select>
+      </label>
+    </header>
+
+    <section class="portal-header">
+      <div class="logo-container">
+        <img src="img/logo.svg" alt="Al Safwah Hotel | فندق الصفوة" class="brand-logo-img">
+      </div>
+    </section>
+
+    <section class="welcome-section">
+      <h1 class="welcome-title" id="welcomeTitle"></h1>
+      <div class="gold-ornament-divider" aria-hidden="true"><div class="divider-diamond"></div></div>
+    </section>
+
+    <!-- نموذج الدخول المخفي لميكروتيك (يُستخدم فقط مع login.mode = 'user') -->
+    <form name="sendin" action="#" method="post" hidden>
+      <input type="hidden" name="username">
+      <input type="hidden" name="password">
+      <input type="hidden" name="dst" value="#">
+      <input type="hidden" name="popup" value="false">
+    </form>
+
+    <div class="portal-form-wrapper" id="formWrapper">
+      <div class="form-header">
+        <h2 class="form-header-title" data-i18n="formTitle"></h2>
+      </div>
+
+      <p id="alert" class="portal-alert" role="alert" hidden></p>
+
+      <form id="guestWifiForm" class="portal-form" novalidate>
+        <div class="form-row-duo">
+          <div class="form-group">
+            <label for="firstName" class="form-label"><span data-i18n="firstName"></span> <span class="required-star" aria-hidden="true">*</span></label>
+            <input type="text" id="firstName" name="firstName" class="portal-input" data-i18n-ph="phFirst" autocomplete="given-name" required>
+            <p class="field-error" hidden></p>
+          </div>
+          <div class="form-group">
+            <label for="lastName" class="form-label"><span data-i18n="lastName"></span> <span class="optional-tag" data-i18n="optional"></span></label>
+            <input type="text" id="lastName" name="lastName" class="portal-input" data-i18n-ph="phLast" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="roomNumber" class="form-label"><span data-i18n="room"></span> <span class="required-star" aria-hidden="true">*</span></label>
+          <input type="text" id="roomNumber" name="roomNumber" class="portal-input" data-i18n-ph="phRoom" inputmode="numeric" autocomplete="off" dir="ltr" required>
+          <p class="field-error" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber" class="form-label"><span data-i18n="phone"></span> <span class="required-star" aria-hidden="true">*</span></label>
+          <div class="phone-input-wrap" dir="ltr">
+            <select id="countryCode" name="countryCode" class="portal-select country-code-select" aria-label="Country calling code">
+              <option value="+966" selected title="Saudi Arabia">🇸🇦 +966</option>
+              <option value="+971" title="UAE">🇦🇪 +971</option>
+              <option value="+965" title="Kuwait">🇰🇼 +965</option>
+              <option value="+974" title="Qatar">🇶🇦 +974</option>
+              <option value="+973" title="Bahrain">🇧🇭 +973</option>
+              <option value="+968" title="Oman">🇴🇲 +968</option>
+              <option value="+20" title="Egypt">🇪🇬 +20</option>
+              <option value="+962" title="Jordan">🇯🇴 +962</option>
+              <option value="+964" title="Iraq">🇮🇶 +964</option>
+              <option value="+961" title="Lebanon">🇱🇧 +961</option>
+              <option value="+963" title="Syria">🇸🇾 +963</option>
+              <option value="+967" title="Yemen">🇾🇪 +967</option>
+              <option value="+970" title="Palestine">🇵🇸 +970</option>
+              <option value="+218" title="Libya">🇱🇾 +218</option>
+              <option value="+249" title="Sudan">🇸🇩 +249</option>
+              <option value="+213" title="Algeria">🇩🇿 +213</option>
+              <option value="+212" title="Morocco">🇲🇦 +212</option>
+              <option value="+216" title="Tunisia">🇹🇳 +216</option>
+              <option value="+222" title="Mauritania">🇲🇷 +222</option>
+              <option value="+252" title="Somalia">🇸🇴 +252</option>
+              <option value="+253" title="Djibouti">🇩🇯 +253</option>
+              <option value="+62" title="Indonesia">🇮🇩 +62</option>
+              <option value="+92" title="Pakistan">🇵🇰 +92</option>
+              <option value="+91" title="India">🇮🇳 +91</option>
+              <option value="+880" title="Bangladesh">🇧🇩 +880</option>
+              <option value="+60" title="Malaysia">🇲🇾 +60</option>
+              <option value="+90" title="Turkey">🇹🇷 +90</option>
+              <option value="+44" title="United Kingdom">🇬🇧 +44</option>
+              <option value="+1" title="United States">🇺🇸 +1</option>
+              <option value="+1" title="Canada">🇨🇦 +1</option>
+              <option value="+33" title="France">🇫🇷 +33</option>
+              <option value="+49" title="Germany">🇩🇪 +49</option>
+              <option value="+7" title="Russia / Kazakhstan">🇷🇺 +7</option>
+              <option value="+998" title="Uzbekistan">🇺🇿 +998</option>
+              <option value="+996" title="Kyrgyzstan">🇰🇬 +996</option>
+              <option value="+992" title="Tajikistan">🇹🇯 +992</option>
+              <option value="+994" title="Azerbaijan">🇦🇿 +994</option>
+              <option value="+93" title="Afghanistan">🇦🇫 +93</option>
+              <option value="+234" title="Nigeria">🇳🇬 +234</option>
+              <option value="+27" title="South Africa">🇿🇦 +27</option>
+              <option value="+251" title="Ethiopia">🇪🇹 +251</option>
+              <option value="+254" title="Kenya">🇰🇪 +254</option>
+              <option value="+255" title="Tanzania">🇹🇿 +255</option>
+              <option value="+221" title="Senegal">🇸🇳 +221</option>
+              <option value="+225" title="Ivory Coast">🇨🇮 +225</option>
+              <option value="+233" title="Ghana">🇬🇭 +233</option>
+              <option value="+86" title="China">🇨🇳 +86</option>
+              <option value="+65" title="Singapore">🇸🇬 +65</option>
+              <option value="+673" title="Brunei">🇧🇳 +673</option>
+              <option value="+66" title="Thailand">🇹🇭 +66</option>
+              <option value="+63" title="Philippines">🇵🇭 +63</option>
+              <option value="+81" title="Japan">🇯🇵 +81</option>
+              <option value="+82" title="South Korea">🇰🇷 +82</option>
+              <option value="+61" title="Australia">🇦🇺 +61</option>
+              <option value="+64" title="New Zealand">🇳🇿 +64</option>
+              <option value="+39" title="Italy">🇮🇹 +39</option>
+              <option value="+34" title="Spain">🇪🇸 +34</option>
+              <option value="+31" title="Netherlands">🇳🇱 +31</option>
+              <option value="+32" title="Belgium">🇧🇪 +32</option>
+              <option value="+41" title="Switzerland">🇨🇭 +41</option>
+              <option value="+43" title="Austria">🇦🇹 +43</option>
+              <option value="+46" title="Sweden">🇸🇪 +46</option>
+              <option value="+47" title="Norway">🇳🇴 +47</option>
+              <option value="+45" title="Denmark">🇩🇰 +45</option>
+              <option value="+358" title="Finland">🇫🇮 +358</option>
+              <option value="+353" title="Ireland">🇮🇪 +353</option>
+              <option value="+48" title="Poland">🇵🇱 +48</option>
+              <option value="+30" title="Greece">🇬🇷 +30</option>
+              <option value="+351" title="Portugal">🇵🇹 +351</option>
+              <option value="+40" title="Romania">🇷🇴 +40</option>
+              <option value="+387" title="Bosnia">🇧🇦 +387</option>
+              <option value="+355" title="Albania">🇦🇱 +355</option>
+              <option value="+381" title="Serbia">🇷🇸 +381</option>
+              <option value="+385" title="Croatia">🇭🇷 +385</option>
+              <option value="+382" title="Montenegro">🇲🇪 +382</option>
+              <option value="+389" title="North Macedonia">🇲🇰 +389</option>
+              <option value="+359" title="Bulgaria">🇧🇬 +359</option>
+              <option value="+36" title="Hungary">🇭🇺 +36</option>
+              <option value="+420" title="Czech Republic">🇨🇿 +420</option>
+              <option value="+421" title="Slovakia">🇸🇰 +421</option>
+              <option value="+380" title="Ukraine">🇺🇦 +380</option>
+              <option value="+375" title="Belarus">🇧🇾 +375</option>
+              <option value="+370" title="Lithuania">🇱🇹 +370</option>
+              <option value="+371" title="Latvia">🇱🇻 +371</option>
+              <option value="+372" title="Estonia">🇪🇪 +372</option>
+              <option value="+357" title="Cyprus">🇨🇾 +357</option>
+              <option value="+356" title="Malta">🇲🇹 +356</option>
+              <option value="+354" title="Iceland">🇮🇸 +354</option>
+              <option value="+352" title="Luxembourg">🇱🇺 +352</option>
+              <option value="+377" title="Monaco">🇲🇨 +377</option>
+              <option value="+55" title="Brazil">🇧🇷 +55</option>
+              <option value="+54" title="Argentina">🇦🇷 +54</option>
+              <option value="+52" title="Mexico">🇲🇽 +52</option>
+              <option value="+56" title="Chile">🇨🇱 +56</option>
+              <option value="+57" title="Colombia">🇨🇴 +57</option>
+              <option value="+58" title="Venezuela">🇻🇪 +58</option>
+              <option value="+51" title="Peru">🇵🇪 +51</option>
+              <option value="+593" title="Ecuador">🇪🇨 +593</option>
+              <option value="+507" title="Panama">🇵🇦 +507</option>
+              <option value="+506" title="Costa Rica">🇨🇷 +506</option>
+              <option value="+84" title="Vietnam">🇻🇳 +84</option>
+              <option value="+855" title="Cambodia">🇰🇭 +855</option>
+              <option value="+856" title="Laos">🇱🇦 +856</option>
+              <option value="+95" title="Myanmar">🇲🇲 +95</option>
+              <option value="+94" title="Sri Lanka">🇱🇰 +94</option>
+              <option value="+960" title="Maldives">🇲🇻 +960</option>
+              <option value="+977" title="Nepal">🇳🇵 +977</option>
+              <option value="+975" title="Bhutan">🇧 +975</option>
+              <option value="+976" title="Mongolia">🇲🇳 +976</option>
+              <option value="+230" title="Mauritius">🇲🇺 +230</option>
+              <option value="+248" title="Seychelles">🇸🇨 +248</option>
+              <option value="+269" title="Comoros">🇰🇲 +269</option>
+            </select>
+            <input type="tel" id="phoneNumber" name="phoneNumber" class="portal-input" placeholder="50 123 4567" inputmode="tel" autocomplete="tel-national" required>
+          </div>
+          <p class="field-error" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label"><span data-i18n="email"></span> <span class="required-star" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" class="portal-input" placeholder="name@example.com" inputmode="email" autocomplete="email" dir="ltr" required>
+          <p class="field-error" hidden></p>
+        </div>
+
+        <p class="policy-static-notice" data-policy></p>
+
+        <div class="btn-cta-wrap">
+          <button type="submit" class="portal-submit-btn" id="submitBtn">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-text-content" id="submitBtnText" data-i18n="submit"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <footer class="portal-footer">
+      <p id="helpLine" hidden><span data-i18n="help"></span> <a href="tel:" dir="ltr"></a></p>
+      <p data-copyright></p>
+      <div class="portal-footer-links">
+        <a data-terms href="https://sadaa.com.sa/terms-and-conditions/" target="_blank" rel="noopener noreferrer"></a>
+        <span aria-hidden="true">•</span>
+        <a data-privacy href="https://sadaa.com.sa/privacy-policy/" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

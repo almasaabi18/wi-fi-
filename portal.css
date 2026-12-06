@@ -1,0 +1,961 @@
+/* ==========================================================================
+   AL SAFWAH HOTEL — WI-FI PORTAL (MikroTik hotspot build)
+   Theme, palette and motion carried over from the original luxury-wifi-portal.
+   Extra rules for the hotspot build are at the end of this file.
+   ========================================================================== */
+
+/* Default Theme: Dark Mode (Deep Burgundy Background - Clean Without Pattern) */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #691d32;
+  --bg-deep: #440f1e;
+  --bg-darker: #2b0813;
+  --bg-gradient: radial-gradient(circle at 50% 0%, rgba(168, 48, 81, 0.45) 0%, transparent 65%),
+                 radial-gradient(circle at 85% 60%, rgba(85, 15, 36, 0.6) 0%, transparent 60%),
+                 radial-gradient(circle at 15% 90%, rgba(55, 10, 24, 0.8) 0%, transparent 55%),
+                 linear-gradient(180deg, #691d32 0%, #4e1223 50%, #2f0714 100%);
+  --bg-form: rgba(0, 0, 0, 0.28);
+  --bg-input: rgba(16, 3, 8, 0.58);
+  --border-form: rgba(255, 255, 255, 0.12);
+  --border-input: rgba(255, 255, 255, 0.14);
+  --text-white: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --text-dim: rgba(255, 255, 255, 0.55);
+  --text-placeholder: rgba(255, 255, 255, 0.4);
+  --gold-primary: #d2ba7d;
+  --gold-secondary: #d2b97d;
+  --gold-light: #f3e5be;
+  --gold-dark: #b89b58;
+  --gold-gradient: linear-gradient(135deg, #f5e7c4 0%, #d2ba7d 50%, #b39450 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #ffffff 0%, #e2c98d 40%, #c4a45c 100%);
+  --ambient-glow: radial-gradient(circle, rgba(210, 186, 125, 0.22) 0%, transparent 70%);
+  --select-option-bg: #3b0e1b;
+  --select-option-color: #ffffff;
+  --top-btn-bg: rgba(255, 255, 255, 0.08);
+  --top-btn-border: rgba(210, 186, 125, 0.45);
+  --top-btn-color: #f3e5be;
+  --summary-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Mode: Pure White Background, Burgundy Text (Clean Without Pattern) */
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-deep: #faf7f2;
+  --bg-darker: #f0ebe1;
+  --bg-gradient: radial-gradient(circle at 50% 0%, rgba(210, 186, 125, 0.12) 0%, transparent 60%),
+                 radial-gradient(circle at 85% 70%, rgba(245, 240, 230, 0.7) 0%, transparent 50%),
+                 linear-gradient(180deg, #ffffff 0%, #fdfbf8 50%, #f7f2ea 100%);
+  --bg-form: rgba(255, 255, 255, 0.88);
+  --bg-input: rgba(255, 255, 255, 0.95);
+  --border-form: rgba(210, 186, 125, 0.42);
+  --border-input: rgba(105, 29, 50, 0.22);
+  --text-white: #691d32;
+  --text-muted: rgba(105, 29, 50, 0.82);
+  --text-dim: rgba(105, 29, 50, 0.6);
+  --text-placeholder: rgba(105, 29, 50, 0.45);
+  --gold-primary: #a88842;
+  --gold-secondary: #967838;
+  --gold-light: #691d32;
+  --gold-dark: #7a6026;
+  --gold-gradient: linear-gradient(135deg, #dfc993 0%, #d2ba7d 50%, #ad8f49 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #f5e7c4 0%, #dfcb9b 40%, #c4a45c 100%);
+  --ambient-glow: radial-gradient(circle, rgba(210, 186, 125, 0.15) 0%, transparent 70%);
+  --select-option-bg: #ffffff;
+  --select-option-color: #691d32;
+  --top-btn-bg: rgba(105, 29, 50, 0.06);
+  --top-btn-border: rgba(210, 186, 125, 0.55);
+  --top-btn-color: #691d32;
+  --summary-border: rgba(105, 29, 50, 0.1);
+}
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+/* English Typography: Beaufort with luxury fallbacks */
+body {
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Beaufort', 'Beaufort for LOL', 'Cinzel', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', serif, sans-serif;
+  color: var(--text-white);
+  background-color: var(--bg-primary);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Arabic Typography: Noto Kufi Arabic */
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: 'Noto Kufi Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI Arabic', Tahoma, sans-serif;
+}
+
+[dir="rtl"] h1, 
+[dir="rtl"] h2, 
+[dir="rtl"] h3,
+[dir="rtl"] .portal-submit-btn,
+[dir="rtl"] .form-label,
+[dir="rtl"] .portal-input,
+[dir="rtl"] .portal-select {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+}
+
+/* Ambient Radial Glow Effect (Subtle Luxury Glow, No Pattern) */
+.ambient-glow-top {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  height: 320px;
+  background: var(--ambient-glow);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.4s ease;
+}
+
+/* Layout Shell - Mobile First Centered */
+.portal-container {
+  position: relative;
+  z-index: 1;
+  max-width: 470px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 36px 20px;
+}
+
+@media (min-width: 768px) {
+  .portal-container {
+    max-width: 500px;
+    padding: 28px 24px 48px 24px;
+  }
+}
+
+/* ==========================================================================
+   TOP BAR: THEME SWITCH & LANGUAGE SELECTOR ON OPPOSITE SIDES
+   ========================================================================== */
+.portal-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6px 0 18px 0;
+}
+
+/* Theme Toggle Switch (Deep Burgundy & Royal Gold Palette) */
+.theme-toggle-switch {
+  position: relative;
+  width: 58px;
+  height: 30px;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  direction: ltr !important;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle-switch:hover {
+  transform: scale(1.05);
+}
+
+.switch-track {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  position: relative;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  box-sizing: border-box;
+}
+
+/* Dark Mode Track (Deep Burgundy with Gold Rim) */
+[data-theme="dark"] .switch-track,
+:root:not([data-theme="light"]) .switch-track {
+  background: #3b0918;
+  border: 1.5px solid #d2ba7d;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 0 8px rgba(210, 186, 125, 0.2);
+}
+
+/* Light Mode Track (Clean Alabaster White with Gold Rim) */
+[data-theme="light"] .switch-track {
+  background: #ffffff;
+  border: 1.5px solid #d2ba7d;
+  box-shadow: 0 2px 8px rgba(105, 29, 50, 0.12), inset 0 1px 3px rgba(105, 29, 50, 0.05);
+}
+
+/* Sliding Circular Thumb / Knob */
+.switch-thumb {
+  position: absolute;
+  top: 2.5px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Dark Mode Thumb (Metallic Royal Gold Knob on Left with Deep Burgundy Sun) */
+[data-theme="dark"] .switch-thumb,
+:root:not([data-theme="light"]) .switch-thumb {
+  transform: translateX(0);
+  background: linear-gradient(135deg, #f5e7c4 0%, #d2ba7d 50%, #b39450 100%);
+  color: #3d0717; /* Deep Burgundy Stroke Sun */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 10px rgba(210, 186, 125, 0.4);
+}
+
+/* Light Mode Thumb (Deep Burgundy Metallic Knob on Right with Royal Gold Moon) */
+[data-theme="light"] .switch-thumb {
+  transform: translateX(27px);
+  background: linear-gradient(135deg, #7a1d35 0%, #5a1226 50%, #3f0918 100%);
+  color: #f3e5be; /* Royal Gold Crescent Moon */
+  box-shadow: 0 2px 8px rgba(105, 29, 50, 0.35), 0 0 8px rgba(210, 186, 125, 0.3);
+}
+
+/* Stroke Icons inside the Knob */
+.switch-icon {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme="dark"] .icon-moon,
+:root:not([data-theme="light"]) .icon-moon {
+  display: none !important;
+}
+
+[data-theme="dark"] .icon-sun,
+:root:not([data-theme="light"]) .icon-sun {
+  display: block !important;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none !important;
+}
+
+[data-theme="light"] .icon-moon {
+  display: block !important;
+}
+
+/* Language Switcher Button */
+.lang-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--top-btn-bg);
+  border: 1px solid var(--top-btn-border);
+  color: var(--top-btn-color);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.lang-switcher-btn:hover {
+  background: rgba(210, 186, 125, 0.22);
+  border-color: var(--gold-primary);
+  transform: translateY(-1px);
+}
+
+.lang-switcher-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+
+/* ==========================================================================
+   BRAND HEADER & ENLARGED LOGO SECTION
+   ========================================================================== */
+.portal-header {
+  text-align: center;
+  padding: 10px 0 22px 0;
+  position: relative;
+}
+
+.logo-container {
+  display: inline-block;
+  position: relative;
+  padding: 6px 10px;
+  transition: transform 0.4s ease;
+}
+
+.logo-container:hover {
+  transform: scale(1.02);
+}
+
+/* Brand Logo Image: Enlarged Prominently */
+.brand-logo-img {
+  width: 100%;
+  max-width: 375px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.38));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+[data-theme="light"] .brand-logo-img {
+  filter: drop-shadow(0 6px 18px rgba(105, 29, 50, 0.18));
+}
+
+@media (min-width: 768px) {
+  .brand-logo-img {
+    max-width: 420px;
+  }
+}
+
+[data-theme="dark"] .logo-burgundy,
+:root:not([data-theme="light"]) .logo-burgundy {
+  display: none !important;
+}
+
+[data-theme="dark"] .logo-gold,
+:root:not([data-theme="light"]) .logo-gold {
+  display: block !important;
+}
+
+[data-theme="light"] .logo-gold {
+  display: none !important;
+}
+
+[data-theme="light"] .logo-burgundy {
+  display: block !important;
+}
+
+/* Welcome Greeting (Title Only) */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
+.welcome-title {
+  font-family: 'Beaufort', 'Beaufort for LOL', 'Cinzel', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+[dir="rtl"] .welcome-title {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-size: 1.42rem;
+  font-weight: 700;
+}
+
+.welcome-title .gold-accent {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Luxury Gold Divider */
+.gold-ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto 0 auto;
+  width: 160px;
+}
+
+.gold-ornament-divider::before,
+.gold-ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(210, 186, 125, 0.6), transparent);
+}
+
+.gold-ornament-divider .divider-diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-primary);
+  transform: rotate(45deg);
+  box-shadow: 0 0 6px var(--gold-primary);
+}
+
+/* ==========================================================================
+   REVINATE API GUEST CAPTURE FORM
+   ========================================================================== */
+.portal-form-wrapper {
+  background: var(--bg-form);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-form);
+  border-radius: 20px;
+  padding: 24px 20px 26px 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-header-title {
+  font-family: 'Beaufort', 'Beaufort for LOL', 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .form-header-title {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  letter-spacing: 0;
+  font-size: 1.05rem;
+}
+
+.portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Responsive Side-by-Side Name Row */
+.form-row-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 350px) {
+  .form-row-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.form-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.form-label .required-star {
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+
+/* Input Fields */
+.portal-input,
+.portal-select {
+  width: 100%;
+  background-color: var(--bg-input);
+  color: var(--text-white);
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.portal-input::placeholder {
+  color: var(--text-placeholder);
+  font-size: 0.84rem;
+}
+
+/* STRICT Focus State: Gold Border Strictly on Focus */
+.portal-input:focus,
+.portal-select:focus {
+  border-color: var(--gold-primary) !important;
+  box-shadow: 0 0 0 3px rgba(210, 186, 125, 0.25), 0 0 16px rgba(210, 186, 125, 0.2) !important;
+  outline: none !important;
+}
+
+.form-group:focus-within .form-label {
+  color: var(--gold-primary);
+}
+
+/* Phone Input Compound Group */
+.phone-input-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.country-code-select {
+  width: 135px;
+  flex-shrink: 0;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d2ba7d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 10px) center;
+  padding-right: 24px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+[dir="rtl"] .country-code-select {
+  background-position: 10px center;
+  padding-right: 12px;
+  padding-left: 24px;
+}
+
+/* Select Dropdown Arrow */
+.portal-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d2ba7d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 14px) center;
+  padding-right: 32px;
+}
+
+[dir="rtl"] .portal-select {
+  background-position: 14px center;
+  padding-right: 14px;
+  padding-left: 32px;
+}
+
+.portal-select option {
+  background-color: var(--select-option-bg);
+  color: var(--select-option-color);
+  padding: 10px;
+}
+
+/* Static Policy & Terms Notice */
+.policy-static-notice {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  text-align: center;
+  padding: 4px 6px;
+  user-select: none;
+}
+
+.policy-static-notice a {
+  color: var(--gold-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.policy-static-notice a:hover {
+  color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   INTERACTIVE GOLD CTA BUTTON
+   ========================================================================== */
+.btn-cta-wrap {
+  position: relative;
+  margin-top: 4px;
+}
+
+.portal-submit-btn {
+  position: relative;
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--gold-gradient);
+  color: #380716;
+  font-family: 'Beaufort', 'Beaufort for LOL', 'Cinzel', serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(210, 186, 125, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+}
+
+[dir="rtl"] .portal-submit-btn {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.portal-submit-btn:hover {
+  background: var(--gold-gradient-hover);
+  box-shadow: 0 12px 30px rgba(210, 186, 125, 0.48), 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.portal-submit-btn:active,
+.portal-submit-btn.btn-pulse {
+  transform: scale(0.96) !important;
+  box-shadow: 0 4px 12px rgba(210, 186, 125, 0.25), 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.portal-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 70%, transparent 100%);
+  transform: scale(0);
+  animation: ripple-animation 0.65s cubic-bezier(0.2, 0.8, 0.4, 1);
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.btn-spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(56, 7, 22, 0.25);
+  border-radius: 50%;
+  border-top-color: #380716;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.portal-submit-btn.is-loading .btn-text-content {
+  display: none;
+}
+
+.portal-submit-btn.is-loading .btn-spinner {
+  display: block;
+}
+
+/* ==========================================================================
+   SUCCESS CONNECTED VIEW
+   ========================================================================== */
+.portal-success-card {
+  display: block;
+  background: var(--bg-form);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--gold-primary);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: cardFadeUp 0.5s ease forwards;
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-icon-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+  box-shadow: 0 0 30px rgba(210, 186, 125, 0.5);
+}
+
+.success-icon-badge svg {
+  width: 38px;
+  height: 38px;
+  stroke: #380716;
+}
+
+.success-title {
+  font-family: 'Beaufort', 'Cinzel', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+[dir="rtl"] .success-title {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-size: 1.35rem;
+}
+
+.success-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.session-summary {
+  background: var(--bg-input);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+[dir="rtl"] .session-summary {
+  text-align: right;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--summary-border);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--text-dim);
+}
+
+.summary-value {
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.reconnect-btn {
+  background: transparent;
+  border: 1px solid var(--top-btn-border);
+  color: var(--text-muted);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.reconnect-btn:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   PORTAL FOOTER
+   ========================================================================== */
+.portal-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 14px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.portal-footer p {
+  margin-bottom: 4px;
+}
+
+.portal-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.portal-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.portal-footer-links a:hover {
+  color: var(--gold-primary);
+}
+
+
+/* ==========================================================================
+   HOTSPOT BUILD ADDITIONS
+   ========================================================================== */
+[hidden] { display: none !important; }
+
+/* Language dropdown (replaces the two-language toggle) */
+.lang-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--top-btn-bg);
+  border: 1px solid var(--top-btn-border);
+  color: var(--top-btn-color);
+  padding: 0 12px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.lang-switcher:hover { background: rgba(210, 186, 125, 0.22); border-color: var(--gold-primary); transform: translateY(-1px); }
+.lang-switcher:focus-within { border-color: var(--gold-primary); box-shadow: 0 0 0 3px rgba(210, 186, 125, 0.3); }
+.lang-switcher svg { width: 14px; height: 14px; flex: none; pointer-events: none; }
+.lang-switcher select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%23d2ba7d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") no-repeat right center;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 16px 7px 0;
+  cursor: pointer;
+}
+[dir="rtl"] .lang-switcher select { background-position: left center; padding: 7px 0 7px 16px; }
+.lang-switcher select option { background: var(--select-option-bg); color: var(--select-option-color); }
+
+/* Room number sits beside first name; keep it readable in RTL */
+[dir="rtl"] .portal-input[dir="ltr"] { text-align: right; }
+.phone-input-wrap .portal-input { text-align: left; }
+.form-row-duo .form-group { min-width: 0; }
+
+/* Inline validation (replaces alert popups) */
+.field-error {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ffb4a8;
+  line-height: 1.4;
+}
+[data-theme="light"] .field-error { color: #b42318; }
+.form-group.invalid .portal-input {
+  border-color: #e7826f !important;
+  box-shadow: 0 0 0 3px rgba(231, 130, 111, 0.18);
+}
+[data-theme="light"] .form-group.invalid .portal-input { border-color: #b42318 !important; }
+
+.portal-alert {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-white);
+  background: rgba(231, 130, 111, 0.16);
+  border: 1px solid rgba(231, 130, 111, 0.55);
+}
+
+/* Links rendered as the gold button (success / logout / error pages) */
+a.portal-submit-btn { text-decoration: none; }
+.portal-success-card .btn-cta-wrap { margin-top: 6px; }
+.portal-success-card .session-summary { margin-bottom: 20px; }
+.portal-success-card.is-static .success-title { margin-bottom: 14px; }
+
+/* Quick links after connecting */
+.quick-links { list-style: none; margin: 0 0 20px; text-align: start; }
+.quick-links li { border-bottom: 1px solid var(--summary-border); }
+.quick-links a {
+  display: block;
+  padding: 12px 4px;
+  color: var(--gold-primary);
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.quick-links a:hover { color: var(--gold-light); }
+
+.tech-detail {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: var(--bg-input);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 18px;
+  word-break: break-word;
+}
+.tech-detail:empty { display: none; }
+
+.portal-footer a[dir="ltr"] { color: var(--gold-primary); font-weight: 700; text-decoration: none; }
+
+/* Keyboard focus */
+.theme-toggle-switch:focus-visible,
+.portal-submit-btn:focus-visible,
+.reconnect-btn:focus-visible,
+.portal-footer a:focus-visible,
+.policy-static-notice a:focus-visible,
+.quick-links a:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+/* iOS zooms into inputs under 16px — keep inputs at 16px on phones */
+@media (max-width: 767px) {
+  .portal-input, .portal-select { font-size: 16px; }
+  .country-code-select { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Phone row is always LTR (code then number), even on Arabic/Urdu pages */
+.phone-input-wrap[dir="ltr"] .country-code-select {
+  background-position: calc(100% - 10px) center;
+  padding-left: 12px;
+  padding-right: 24px;
+}
+
+/* Optional field marker and compact country-code picker */
+.optional-tag { font-weight: 500; color: var(--text-dim); font-size: 0.7rem; }
+.phone-input-wrap[dir="ltr"] .country-code-select { width: 112px; }
